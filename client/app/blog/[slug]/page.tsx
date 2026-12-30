@@ -17,8 +17,8 @@ const getDetailPost = async ({ id, slug }: { slug?: string | null, id?: string |
   
 }
 
-const Index = async (props: any) => {
-  const slug = props.params.slug;
+const Index = async ({ params }: { params: Promise<{ slug: string }> }) => {
+  const { slug } = await params;
   const post = await getDetailPost({ slug });
   return (
     <DetailBlog post={post} />

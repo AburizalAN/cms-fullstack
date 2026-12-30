@@ -1,0 +1,74 @@
+@reference "tailwindcss";
+@layer components {
+  .switch {
+    @apply border-2 border-indigo-500/25 rounded-full;
+    display: flex;
+    padding: 4px;
+    align-items: center;
+    line-height: 1;
+    position: relative;
+  }
+  .switch.active {
+    flex-direction: row-reverse;
+  }
+  .switch__button {
+    @apply bg-indigo-500;
+    color: white;
+    border-radius: 50%;
+    box-shadow: 2px 0px 3px 0px rgba(0, 0, 0, 0.15);
+    display: grid;
+    place-items: center;
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    top: 4px;
+    left: 4px;
+  }
+  .switch__button.switch_right {
+    left: calc(100% - 4px);
+    right: unset;
+    transform: translateX(-100%) rotate(360deg);
+  }
+  .switch__button.switch_left {
+    right: calc(100% - 4px);
+    left: unset;
+    transform: translateX(100%) rotate(0);
+  }
+  .switch__button[animate=right] {
+    animation: slideRight 300ms forwards cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .switch__button[animate=left] {
+    animation: slideLeft 300ms forwards cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .switch__text {
+    @apply font-bold text-gray-400;
+    padding: 8px 12px 8px 8px;
+    font-size: 12px;
+    font-style: normal;
+    line-height: 1;
+  }
+  @keyframes slideRight {
+    0% {
+      left: 4px;
+      right: unset;
+      transform: translateX(0) rotate(0);
+    }
+    100% {
+      left: calc(100% - 4px);
+      right: unset;
+      transform: translateX(-100%) rotate(360deg);
+    }
+  }
+  @keyframes slideLeft {
+    0% {
+      right: 4px;
+      left: unset;
+      transform: translateX(0) rotate(360deg);
+    }
+    100% {
+      right: calc(100% - 4px);
+      left: unset;
+      transform: translateX(100%) rotate(0);
+    }
+  }
+}

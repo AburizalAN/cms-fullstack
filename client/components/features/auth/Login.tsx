@@ -48,6 +48,7 @@ const Login = () => {
 
   const onSubmit: SubmitHandler<Inputs> = async (data) => {
     if (Object.keys(errors).length === 0) {
+      console.log("data", data);
       const token = await login(data);
       if (token) {
         Cookies.set("jwtToken", token);

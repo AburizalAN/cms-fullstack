@@ -1,0 +1,96 @@
+@layer components {
+  .richTextEditor__bubbleMenu {
+    @apply flex gap-2 flex-nowrap bg-white w-max p-2 shadow border rounded-md;
+  }
+  .richTextEditor .ProseMirror {
+    outline: none;
+  }
+  .richTextEditor .ProseMirror * {
+    @apply text-gray-600;
+  }
+  .richTextEditor .ProseMirror p, .richTextEditor .ProseMirror img {
+    @apply mb-6 last:mb-0 leading-relaxed;
+  }
+  .richTextEditor .ProseMirror .is-empty::before {
+    color: #adb5bd;
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+  }
+  .richTextEditor .ProseMirror ul {
+    @apply list-disc;
+  }
+  .richTextEditor .ProseMirror ol {
+    @apply list-decimal;
+  }
+  .richTextEditor .ProseMirror ol, .richTextEditor .ProseMirror ul {
+    @apply list-outside mb-6 last:mb-0 pl-6;
+  }
+  .richTextEditor .ProseMirror ol li, .richTextEditor .ProseMirror ul li {
+    @apply pl-3 leading-loose;
+  }
+  .richTextEditor .ProseMirror h1, .richTextEditor .ProseMirror h2, .richTextEditor .ProseMirror h3, .richTextEditor .ProseMirror h4, .richTextEditor .ProseMirror h5, .richTextEditor .ProseMirror h6 {
+    font-weight: 700;
+    margin-bottom: 0.5em;
+    margin-top: 0.5em;
+  }
+  .richTextEditor .ProseMirror pre {
+    @apply mb-6 last:mb-0;
+    background: #0d0d0d;
+    border-radius: 0.5rem;
+    color: #fff;
+    font-family: "JetBrainsMono", monospace;
+    padding: 0.75rem 1rem;
+  }
+  .richTextEditor .ProseMirror pre code {
+    background: none;
+    color: inherit;
+    font-size: 0.8rem;
+    padding: 0;
+  }
+  .richTextEditor .ProseMirror pre .hljs-comment,
+  .richTextEditor .ProseMirror pre .hljs-quote {
+    color: #616161;
+  }
+  .richTextEditor .ProseMirror pre .hljs-variable,
+  .richTextEditor .ProseMirror pre .hljs-template-variable,
+  .richTextEditor .ProseMirror pre .hljs-attribute,
+  .richTextEditor .ProseMirror pre .hljs-tag,
+  .richTextEditor .ProseMirror pre .hljs-name,
+  .richTextEditor .ProseMirror pre .hljs-regexp,
+  .richTextEditor .ProseMirror pre .hljs-link,
+  .richTextEditor .ProseMirror pre .hljs-name,
+  .richTextEditor .ProseMirror pre .hljs-selector-id,
+  .richTextEditor .ProseMirror pre .hljs-selector-class {
+    color: #f98181;
+  }
+  .richTextEditor .ProseMirror pre .hljs-number,
+  .richTextEditor .ProseMirror pre .hljs-meta,
+  .richTextEditor .ProseMirror pre .hljs-built_in,
+  .richTextEditor .ProseMirror pre .hljs-builtin-name,
+  .richTextEditor .ProseMirror pre .hljs-literal,
+  .richTextEditor .ProseMirror pre .hljs-type,
+  .richTextEditor .ProseMirror pre .hljs-params {
+    color: #fbbc88;
+  }
+  .richTextEditor .ProseMirror pre .hljs-string,
+  .richTextEditor .ProseMirror pre .hljs-symbol,
+  .richTextEditor .ProseMirror pre .hljs-bullet {
+    color: #b9f18d;
+  }
+  .richTextEditor .ProseMirror pre .hljs-title,
+  .richTextEditor .ProseMirror pre .hljs-section {
+    color: #faf594;
+  }
+  .richTextEditor .ProseMirror pre .hljs-keyword,
+  .richTextEditor .ProseMirror pre .hljs-selector-tag {
+    color: #70cff8;
+  }
+  .richTextEditor .ProseMirror pre .hljs-emphasis {
+    font-style: italic;
+  }
+  .richTextEditor .ProseMirror pre .hljs-strong {
+    font-weight: 700;
+  }
+}

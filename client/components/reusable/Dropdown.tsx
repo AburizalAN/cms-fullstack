@@ -76,7 +76,7 @@ const Dropdown = ({
         ref={ref}
         className={clsx(
           !isOpen && "hidden", 
-          "dropdown z-50 bg-white rounded-md p-1 absolute top-full shadow-lg ring-1 ring-black ring-opacity-5",
+          "dropdown z-50 bg-white rounded-md p-1 absolute top-full shadow-lg ring-1 ring-black/5",
           position === "left"
             ? "left-0"
             : position === "right"

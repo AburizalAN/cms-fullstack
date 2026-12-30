@@ -1,11 +1,12 @@
 "use client";
 
+import { Suspense } from "react";
 import CreatePost from "@/components/features/dashboard/CreatePost";
 import withAuth from "@/hocs/withAuth";
 
 const Page = (props: any) => {
   return (
-    <CreatePost {...props} />
+    <Suspense fallback={null}><CreatePost {...props} /></Suspense>
   )
 }
 

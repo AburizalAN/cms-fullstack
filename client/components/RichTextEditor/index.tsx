@@ -31,6 +31,7 @@ interface Props {
 const RichTextEditor = ({ content, onChange = () => {}, isEditable = true, placeholder }: Props) => {
   const bubbleRef = React.useRef<HTMLDivElement>(null);
   const editor = useEditor({
+    immediatelyRender: false,
     extensions: [
       StarterKit,
       Underline,

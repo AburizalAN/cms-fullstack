@@ -1,22 +1,15 @@
 "use client"
 
 import * as React from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
+import { motion } from "framer-motion";
 
 export default function MyComponent() {
-  const container = React.useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    gsap.from(".box", { rotate: -360, duration: 5 });
-  }, { scope: container })
-
   return (
     <div
       className="flex items-center justify-center h-screen flex-col"
     >
-      <div ref={container}>
-        <div
+      <div>
+        <motion.div initial={{ rotate: -360 }} animate={{ rotate: 0 }} transition={{ duration: 5 }}
           className="box"
           style={{
             width: 80,

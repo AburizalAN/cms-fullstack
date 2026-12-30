@@ -11,6 +11,10 @@
 }
 
 @keyframes skeletonAnimate {
-  0%{ background-position: -650px 0; }
-  100%{ background-position: 650px 0; }
+  0% {
+    background-position: -650px 0;
+  }
+  100% {
+    background-position: 650px 0;
+  }
 }

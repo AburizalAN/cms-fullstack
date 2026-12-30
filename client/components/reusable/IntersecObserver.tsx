@@ -1,43 +1,16 @@
-import * as React from "react"
+"use client";
 
-interface Props {
-  component: (props: ModalProps) => React.JSX.Element
-}
+import { useRef, type ComponentType } from "react";
+import { useInView } from "framer-motion";
 
-interface ModalProps {
-  isIntersecting: boolean;
-}
-
-const IntersecObserver = ({ component }: Props) => {
-  const [isIntersecting, setIsIntersecting] = React.useState<boolean>(false);
-  const observerCallback = (entries: IntersectionObserverEntry[]) => {
-    setIsIntersecting(entries[0].isIntersecting);
-  };
-
-  let obeserverOptions = {
-    rootMargin: "0px",
-    threshold: 0.01,
-  };
-
-  const observer =
-    typeof IntersectionObserver !== "undefined"
-      ? new IntersectionObserver(observerCallback, obeserverOptions)
-      : undefined;
-
-  const observed = React.useCallback((node: HTMLElement | null) => {
-    if (!node || !observer) return;
-    observer.observe(node);
-  }, []);
-
-  const modalProps: ModalProps = {
-    isIntersecting,
-  }
-
+export default function IntersecObserver({ component: Component }: {
+  component: ComponentType<{ isIntersecting: boolean }>;
+}) {
+  const container = useRef<HTMLDivElement>(null);
+  const isIntersecting = useInView(container, { amount: 0.01 });
   return (
-    <div ref={observed}>
-      {component(modalProps)}
+    <div ref={container}>
+      <Component isIntersecting={isIntersecting} />
     </div>
-  )
+  );
 }
-
-export default IntersecObserver;

@@ -1,0 +1,32 @@
+@layer components {
+  .triangle::before {
+    content: "";
+    position: absolute;
+    top: 130px;
+    left: 100%;
+    @apply w-0 h-0 border-t-[20px] border-t-transparent border-l-[20px] border-l-cyan-400 border-b-[20px] border-b-transparent;
+  }
+  .experience-item-desc,
+  .experience-item-desc p,
+  .experience-item-desc li {
+    @apply text-slate-600 dark:text-slate-400;
+  }
+  .experience-item-desc ul {
+    @apply list-disc;
+  }
+  .experience-item-desc ol {
+    @apply list-decimal;
+  }
+  .experience-item-desc ol, .experience-item-desc ul {
+    @apply list-outside mb-6 last:mb-0 pl-6;
+  }
+  .experience-item-desc ol li, .experience-item-desc ul li {
+    @apply leading-normal mb-3 last:mb-0;
+  }
+  .experience-item-desc p {
+    @apply mb-4;
+  }
+  .experience-item-desc p:nth-last-of-type(1) {
+    @apply mb-0;
+  }
+}

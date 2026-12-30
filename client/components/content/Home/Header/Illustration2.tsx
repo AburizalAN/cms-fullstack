@@ -1,9 +1,8 @@
 import * as React from "react";
 import { Model } from "@/components/content/Home/Header/Program";
 import { Canvas, useFrame } from '@react-three/fiber';
-import { useControls, Leva } from "leva";
 import * as THREE from "three";
-import { OrbitControls, useHelper } from '@react-three/drei';
+import { OrbitControls } from '@react-three/drei';
 
 const withCanvas = <P extends object>(Component: (props: P) => React.JSX.Element) => {
   const WithCanvas = (props: P) => {
@@ -41,60 +40,13 @@ const Illustration3D = () => {
   );
 }
 
-const Lights = () => {
-  const directionalLightRef = React.useRef(null!);
-  useHelper(directionalLightRef, THREE.DirectionalLightHelper, 1, "red");
-  const controlAmbient = useControls('Ambient Light', {
-    visible: {
-      value: true,
-    },
-    color: {
-      value: 'white',
-    },
-    intensity: { value: 4, min: 1, max: 5 }
-  });
-
-  const controlDirectional = useControls('Directional Light', {
-    visible: {
-      value: true,
-    },
-    color: {
-      value: 'white',
-    },
-    position: {
-      x: 1.2,
-      y: 2.4,
-      z: 1,
-    },
-    intensity: { value: 4, min: 1, max: 5 },
-    scale: { value: 1, min: 1, max: 5 },
-  });
-
+function Lights() {
   return (
     <>
-      <ambientLight
-        visible={controlAmbient.visible}
-        color={controlAmbient.color}
-        intensity={controlAmbient.intensity}
-      />
-      <directionalLight
-        castShadow
-        // ref={directionalLightRef}
-        visible={controlDirectional.visible}
-        color={controlDirectional.color}
-        intensity={controlDirectional.intensity}
-        scale={controlDirectional.scale}
-        position={
-          new THREE.Vector3(
-            controlDirectional.position.x,
-            controlDirectional.position.y,
-            controlDirectional.position.z
-          )
-        }
-      />
-      <Leva hidden={true} />
+      <ambientLight intensity={4} />
+      <directionalLight castShadow intensity={4} position={[1.2, 2.4, 1]} />
     </>
-  )
+  );
 }
 
 export default withCanvas(Illustration3D);

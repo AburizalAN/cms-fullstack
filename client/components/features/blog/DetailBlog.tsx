@@ -10,6 +10,7 @@ import Giscus from '@giscus/react';
 import { RiTwitterFill } from "react-icons/ri";
 import 'highlight.js/styles/monokai-sublime.css';
 import { queryString } from "@/utils/helpers";
+import { useTheme } from "@/components/ThemeProvider";
 import moment from "moment";
 
 hljs.registerLanguage('html', html);
@@ -18,6 +19,8 @@ hljs.registerLanguage('js', js);
 hljs.registerLanguage('ts', ts);
 
 const DetailBlog = ({ post }: { post: any }) => {
+  const { theme } = useTheme();
+
   React.useEffect(() => {
     hljs.highlightAll();
   });
@@ -29,15 +32,15 @@ const DetailBlog = ({ post }: { post: any }) => {
   };
 
   return (
-    <div className="h-ful">
+    <div className="min-h-full bg-slate-50 dark:bg-[#060913] transition-colors">
       <div className="max-w-6xl m-auto py-20 px-4">
-        <h1 className="font-bold mb-5 text-indigo-950">
+        <h1 className="font-bold mb-5 text-slate-900 dark:text-slate-100">
           {post?.title}
         </h1>
-        <div className="text-gray-500 text-sm">
+        <div className="text-slate-500 dark:text-slate-400 text-sm">
           Written by AburizalAN on {moment(post?.published_at).format("MMMM DD, YYYY")}
         </div>
-        <div className="divider my-5"></div>
+        <div className="divider my-5 dark:border-slate-800"></div>
         <section className="blog-post-content" dangerouslySetInnerHTML={{ __html: post?.content }}></section>
         <div className="mt-20">
           <button onClick={shareTwitter} className="btn-share twitter">
@@ -58,7 +61,7 @@ const DetailBlog = ({ post }: { post: any }) => {
             reactionsEnabled="1"
             emitMetadata="0"
             inputPosition="top"
-            theme="light"
+            theme={theme === "dark" ? "dark" : "light"}
             lang="en"
             loading="lazy"
           />

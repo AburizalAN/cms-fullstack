@@ -1,13 +1,10 @@
-$ease-out: cubic-bezier(0, 0.5, 0.25, 1);
-$ease-in: cubic-bezier(0.75, 0, 1, 0.5);
-
 @layer components {
   .modal {
-    animation: modalIn 200ms forwards $ease-out;
+    animation: modalIn 200ms forwards cubic-bezier(0, 0.5, 0.25, 1);
     z-index: 99999;
-    &.closing {
-      animation: modalOut 200ms forwards $ease-out;
-    }
+  }
+  .modal.closing {
+    animation: modalOut 200ms forwards cubic-bezier(0, 0.5, 0.25, 1);
   }
   .modal-wrapper {
     position: fixed;
@@ -19,13 +16,12 @@ $ease-in: cubic-bezier(0.75, 0, 1, 0.5);
     z-index: 99999;
     display: flex;
     justify-content: center;
-    animation: opacityIn 200ms forwards $ease-out;
-    &.closing {
-      animation: opacityOut 200ms forwards $ease-out;
-    }
+    animation: opacityIn 200ms forwards cubic-bezier(0, 0.5, 0.25, 1);
+  }
+  .modal-wrapper.closing {
+    animation: opacityOut 200ms forwards cubic-bezier(0, 0.5, 0.25, 1);
   }
 }
-
 @keyframes modalIn {
   0% {
     opacity: 0;
@@ -36,7 +32,6 @@ $ease-in: cubic-bezier(0.75, 0, 1, 0.5);
     transform: scale(1);
   }
 }
-
 @keyframes modalOut {
   0% {
     opacity: 1;
@@ -47,7 +42,6 @@ $ease-in: cubic-bezier(0.75, 0, 1, 0.5);
     transform: scale(0.95);
   }
 }
-
 @keyframes opacityIn {
   0% {
     opacity: 0;
@@ -56,7 +50,6 @@ $ease-in: cubic-bezier(0.75, 0, 1, 0.5);
     opacity: 100%;
   }
 }
-
 @keyframes opacityOut {
   0% {
     opacity: 100%;

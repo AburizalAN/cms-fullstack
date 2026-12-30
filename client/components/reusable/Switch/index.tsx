@@ -1,4 +1,4 @@
-import styles from "./switch.module.scss";
+import styles from "./switch.module.css";
 import clsx from "clsx";
 import * as React from "react";
 
